@@ -1,0 +1,43 @@
+const units = {
+    length: {
+        meter: 1,
+        kilometer: 1000,
+        centimeter: 0.01,
+        mile: 1609.34,
+        foot: 0.3048,
+        inch: 0.0254,
+    },
+};
+
+const categoryEl = document.getElementById("category");
+const valueEl = document.getElementById("value");
+const fromEl = document.getElementById("fromUnit");
+const toEl = document.getElementById("toUnit");
+const resultEl = document.getElementById("result");
+
+function fillUnits() {
+    const names = Object.keys(units[categoryEl.value]);
+    fromEl.innerHTML = names.map((u) => `<option value="${u}">${u}</option>`).join("");
+    toEl.innerHTML = fromEl.innerHTML;
+    toEl.selectedIndex = 1;
+    convert();
+}
+
+function convert() {
+    const value = parseFloat(valueEl.value);
+    if (Number.isNaN(value)) {
+        resultEl.textContent = "-";
+        return;
+    }
+    const from = fromEl.value;
+    const to = toEl.value;
+    const result = value * (units[categoryEl.value][from] / units[categoryEl.value][to]);
+    resultEl.textContent = String(Math.round(result * 10000) / 10000);
+}
+
+categoryEl.addEventListener("change", fillUnits);
+valueEl.addEventListener("input", convert);
+fromEl.addEventListener("change", convert);
+toEl.addEventListener("change", convert);
+
+fillUnits();
