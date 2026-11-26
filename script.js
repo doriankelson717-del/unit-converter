@@ -7,6 +7,12 @@ const units = {
         foot: 0.3048,
         inch: 0.0254,
     },
+    weight: {
+        kilogram: 1,
+        gram: 0.001,
+        pound: 0.453592,
+        ounce: 0.0283495,
+    },
 };
 
 const categoryEl = document.getElementById("category");
