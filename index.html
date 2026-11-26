@@ -11,6 +11,24 @@
 <body>
     <main class="card">
         <h1>Unit Converter</h1>
+
+        <label for="category">Category</label>
+        <select id="category">
+            <option value="length">Length</option>
+        </select>
+
+        <label for="value">Value</label>
+        <input id="value" type="number" value="1" placeholder="Enter a value" />
+
+        <label for="fromUnit">From</label>
+        <select id="fromUnit"></select>
+
+        <button id="swapBtn" type="button">⇅ Swap</button>
+
+        <label for="toUnit">To</label>
+        <select id="toUnit"></select>
+
+        <p class="result">Result: <span id="result">-</span></p>
     </main>
     <script src="script.js"></script>
 </body>
