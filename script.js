@@ -12,7 +12,13 @@ const units = {
         gram: 0.001,
         pound: 0.453592,
         ounce: 0.0283495,
-    },
+    }
+};
+
+const tempUnits = {
+    celsius: { toC: (v) => v, fromC: (v) => v },
+    fahrenheit: { toC: (v) => (v - 32) * (5 / 9), fromC: (v) => v * (9 / 5) + 32 },
+    kelvin: { toC: (v) => v - 273.15, fromC: (v) => v + 273.15 },
 };
 
 const categoryEl = document.getElementById("category");
@@ -21,8 +27,13 @@ const fromEl = document.getElementById("fromUnit");
 const toEl = document.getElementById("toUnit");
 const resultEl = document.getElementById("result");
 
+function getUnitNames() {
+    if (categoryEl.value === "temperature") return Object.keys(tempUnits);
+    return Object.keys(units[categoryEl.value]);
+}
+
 function fillUnits() {
-    const names = Object.keys(units[categoryEl.value]);
+    const names = getUnitNames();
     fromEl.innerHTML = names.map((u) => `<option value="${u}">${u}</option>`).join("");
     toEl.innerHTML = fromEl.innerHTML;
     toEl.selectedIndex = 1;
@@ -35,9 +46,18 @@ function convert() {
         resultEl.textContent = "-";
         return;
     }
+
     const from = fromEl.value;
     const to = toEl.value;
-    const result = value * (units[categoryEl.value][from] / units[categoryEl.value][to]);
+    let result;
+
+    if (categoryEl.value === "temperature") {
+        const inCelsius = tempUnits[from].toC(value);
+        result = tempUnits[to].fromC(inCelsius);
+    } else {
+        result = value * (units[categoryEl.value][from] / units[categoryEl.value][to]);
+    }
+
     resultEl.textContent = String(Math.round(result * 10000) / 10000);
 }
 
