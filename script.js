@@ -26,6 +26,7 @@ const valueEl = document.getElementById("value");
 const fromEl = document.getElementById("fromUnit");
 const toEl = document.getElementById("toUnit");
 const resultEl = document.getElementById("result");
+const swapBtn = document.getElementById("swapBtn");
 
 function getUnitNames() {
     if (categoryEl.value === "temperature") return Object.keys(tempUnits);
@@ -38,6 +39,10 @@ function fillUnits() {
     toEl.innerHTML = fromEl.innerHTML;
     toEl.selectedIndex = 1;
     convert();
+}
+
+function formatNumber(n) {
+  return String(Math.round(n * 10000) / 10000);
 }
 
 function convert() {
@@ -58,12 +63,19 @@ function convert() {
         result = value * (units[categoryEl.value][from] / units[categoryEl.value][to]);
     }
 
-    resultEl.textContent = String(Math.round(result * 10000) / 10000);
+    resultEl.textContent = formatNumber(result);
 }
 
 categoryEl.addEventListener("change", fillUnits);
 valueEl.addEventListener("input", convert);
 fromEl.addEventListener("change", convert);
 toEl.addEventListener("change", convert);
+
+swapBtn.addEventListener("click", () => {
+    const tmp = fromEl.value;
+    fromEl.value = toEl.value;
+    toEl.value = tmp;
+    convert();
+});
 
 fillUnits();
